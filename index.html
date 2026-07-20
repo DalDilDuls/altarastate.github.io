@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Altara State Roleplay - Update Log</title>
+    <style>
+        :root {
+            --primary: #1e3a8a; /* Dark blue */
+            --secondary: #3b82f6; /* Blue */
+            --accent: #fbbf24; /* Amber */
+            --success: #10b981; /* Emerald */
+            --warning: #f59e0b; /* Yellow */
+            --error: #ef4444; /* Red */
+            --info: #6366f1; /* Indigo */
+            --dark: #1f2937; /* Dark gray */
+            --light: #f8fafc; /* Light gray */
+            --gray: #6b7280; /* Gray */
+            --border: #e5e7eb; /* Border */
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --max-width: 1000px;
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-secondary);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 2rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            z-index: 0;
+        }
+
+        header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-family: var(--font-primary);
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        header h1 i {
+            font-size: 3rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        #content {
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .loading, .error, .no-data {
+            text-align: center;
+            padding: 4rem 2rem;
+            font-size: 1.2rem;
+            color: var(--gray);
+            background: var(--light);
+            border-radius: 16px;
+            margin: 2rem 0;
+            border: 1px solid var(--border);
+        }
+
+        .loading {
+            color: var(--secondary);
+            background: rgba(59, 130, 246, 0.05);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .error {
+            color: var(--error);
+            background: rgba(239, 68, 68, 0.05);
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        .no-data {
+            color: var(--gray);
+            background: rgba(107, 114, 128, 0.05);
+            border-color: rgba(107, 114, 128, 0.2);
+        }
+
+        .section {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .section:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.75rem 2rem;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(to right, #f8fafc, white);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: var(--font-primary);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .section-title i {
+            font-size: 1.75rem;
+        }
+
+        .section-content {
+            padding: 2rem;
+        }
+
+        .info-content {
+            line-height: 1.7;
+            color: var(--dark);
+            font-size: 1rem;
+            white-space: pre-line;
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .update-log-section {
+            margin-bottom: 0;
+        }
+
+        .update-log-section .section-content {
+            padding: 0;
+        }
+
+        .version-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .version-card:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .version-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(to right, #f8fafc, white);
+        }
+
+        .version-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: var(--font-primary);
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .version-number {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(30, 58, 138, 0.3);
+        }
+
+        .version-type {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+        }
+
+        .version-type.added {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .version-type.changed {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .version-type.fixed {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--info);
+        }
+
+        .version-type.removed {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+        }
+
+        .version-type.note {
+            background: rgba(168, 85, 247, 0.1);
+            color: #8b5cf6;
+        }
+
+        .version-type.optimization {
+            background: rgba(5, 150, 105, 0.1);
+            color: var(--green);
+        }
+
+        .version-type.buff {
+            background: rgba(249, 115, 22, 0.1);
+            color: #ea580c;
+        }
+
+        .version-type.info {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--info);
+        }
+
+        .version-type.server-update {
+            background: rgba(14, 165, 233, 0.1);
+            color: #0ea5e9;
+        }
+
+        .version-type.bot-update {
+            background: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+        }
+
+        .version-content {
+            padding: 1.5rem 2rem;
+        }
+
+        .category {
+            margin-bottom: 1.25rem;
+        }
+
+        .category:last-child {
+            margin-bottom: 0;
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            background: #f8fafc;
+            border-radius: 6px;
+            border-left: 3px solid;
+        }
+
+        .category-title.added {
+            border-left-color: var(--success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .category-title.changed {
+            border-left-color: var(--warning);
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        .category-title.fixed {
+            border-left-color: var(--info);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .category-title.removed {
+            border-left-color: var(--error);
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+        .category-title.note {
+            border-left-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        .category-title.optimization {
+            border-left-color: var(--green);
+            background: rgba(5, 150, 105, 0.05);
+        }
+
+        .category-title.buff {
+            border-left-color: #ea580c;
+            background: rgba(234, 88, 12, 0.05);
+        }
+
+        .category-title.info {
+            border-left-color: var(--info);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .category-title.server-update {
+            border-left-color: #0ea5e9;
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .category-title.bot-update {
+            border-left-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: #f1f5f9;
+            border-radius: 6px;
+            border-left: 3px solid;
+            transition: var(--transition);
+        }
+
+        .category-item:hover {
+            background: #e2e8f0;
+            transform: translateX(2px);
+        }
+
+        .category-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .category-item-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            border-radius: 50%;
+        }
+
+        .category-item-icon.added {
+            background: var(--success);
+        }
+
+        .category-item-icon.changed {
+            background: var(--warning);
+        }
+
+        .category-item-icon.fixed {
+            background: var(--info);
+        }
+
+        .category-item-icon.removed {
+            background: var(--error);
+        }
+
+        .category-item-icon.note {
+            background: #8b5cf6;
+        }
+
+        .category-item-icon.optimization {
+            background: var(--green);
+        }
+
+        .category-item-icon.buff {
+            background: #ea580c;
+        }
+
+        .category-item-icon.info {
+            background: var(--info);
+        }
+
+        .category-item-icon.server-update {
+            background: #0ea5e9;
+        }
+
+        .category-item-icon.bot-update {
+            background: #8b5cf6;
+        }
+
+        .category-item-text {
+            flex-grow: 1;
+            line-height: 1.5;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .sub-item {
+            margin-left: 1.25rem;
+            font-size: 0.85rem;
+            color: var(--gray);
+            padding-left: 1rem;
+            border-left: 1px dashed #cbd5e1;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            color: var(--gray);
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+            font-size: 0.95rem;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+        }
+
+        .footer .version-info {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .footer .version-info i {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                margin: 1rem;
+                border-radius: 16px;
+            }
+
+            header {
+                padding: 2.5rem 1.5rem;
+            }
+
+            header h1 {
+                font-size: 2.2rem;
+                gap: 0.5rem;
+            }
+
+            header h1 i {
+                font-size: 2.5rem;
+            }
+
+            header p {
+                font-size: 1.1rem;
+            }
+
+            #content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 1.5rem;
+            }
+
+            .section-header {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.25rem;
+                gap: 0.75rem;
+            }
+
+            .section-title i {
+                font-size: 1.5rem;
+            }
+
+            .section-content {
+                padding: 1.5rem;
+            }
+
+            .version-header {
+                padding: 1.25rem 1.5rem;
+            }
+
+            .version-header h2 {
+                font-size: 1.2rem;
+                gap: 0.75rem;
+            }
+
+            .version-number {
+                font-size: 0.75rem;
+                padding: 0.2rem 0.6rem;
+            }
+
+            .version-content {
+                padding: 1rem 1.25rem;
+            }
+
+            .category-title {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.75rem;
+            }
+
+            .category-item {
+                margin-bottom: 0.5rem;
+                padding: 0.5rem 0.75rem;
+            }
+
+            .category-item-icon {
+                width: 20px;
+                height: 20px;
+                margin-right: 0.5rem;
+                font-size: 0.7rem;
+            }
+
+            .sub-item {
+                margin-left: 1rem;
+                font-size: 0.8rem;
+                padding-left: 0.75rem;
+            }
+
+            .footer {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header h1 i {
+                font-size: 2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.1rem;
+            }
+
+            .version-header h2 {
+                font-size: 1.1rem;
+            }
+
+            .version-number {
+                font-size: 0.7rem;
+                padding: 0.15rem 0.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .fade-in:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .fade-in:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .fade-in:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .fade-in:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(59, 130, 246, 0.2);
+            border-top: 5px solid var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-shield-alt"></i> Altara State Roleplay</h1>
+            <p>Official Update Log & Changelog</p>
+        </header>
+
+        <div id="content">
+            <div class="info-section section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Informasi Server</span>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="info-content" id="info-content">
+                        Memuat informasi...
+                    </div>
+                </div>
+            </div>
+
+            <div class="update-log-section section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-list-alt"></i>
+                        <span>Update Log</span>
+                    </div>
+                </div>
+                <div class="section-content" id="update-log-content">
+                    <div class="loading">
+                        Memuat update log...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 Altara State Roleplay. Semua hak dilindungi.</p>
+            <div class="version-info">
+                <i class="fas fa-clock"></i>
+                <span id="last-updated">Just now</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fetch and display informasi.py content
+        async function loadInfoContent() {
+            try {
+                const pathsToTry = [
+                    'informasi.py',
+                    './informasi.py',
+                    '../gamemodes/update/informasi.py',
+                    'gamemodes/update/informasi.py'
+                ];
+
+                let response = null;
+                let lastError = null;
+
+                for (const path of pathsToTry) {
+                    try {
+                        response = await fetch(path + '?_=' + Date.now(), {
+                            cache: 'no-cache'
+                        });
+                        if (response.ok) {
+                            break; // Success, exit the loop
+                        } else {
+                            lastError = new Error(`HTTP error! status: ${response.status} for path: ${path}`);
+                            console.warn(`Failed to fetch ${path}:`, lastError);
+                        }
+                    } catch (err) {
+                        lastError = err;
+                        console.warn(`Failed to fetch ${path}:`, err);
+                    }
+                }
+
+                if (!response || !response.ok) {
+                    throw lastError || new Error('Failed to fetch informasi.py from all attempted paths');
+                }
+
+                const text = await response.text();
+                document.getElementById('info-content').textContent = text.trim();
+            } catch (error) {
+                console.error('Error loading informasi:', error);
+                document.getElementById('info-content').innerHTML = `
+                    <div class="error">
+                        Gagal Memuat Informasi
+                        <p>${error.message}</p>
+                        <p>Pastikan file informasi.py tersedia dan dapat diakses.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Fetch and parse the update log
+        async function loadUpdateLog() {
+            try {
+                // Try different paths to the file
+                const pathsToTry = [
+                    'update-log.py',
+                    './update-log.py',
+                    '../gamemodes/update/update-log.py',
+                    'gamemodes/update/update-log.py'
+                ];
+
+                let response = null;
+                let lastError = null;
+
+                for (const path of pathsToTry) {
+                    try {
+                        response = await fetch(path + '?_=' + Date.now(), {
+                            cache: 'no-cache'
+                        });
+                        if (response.ok) {
+                            break; // Success, exit the loop
+                        } else {
+                            lastError = new Error(`HTTP error! status: ${response.status} for path: ${path}`);
+                            console.warn(`Failed to fetch ${path}:`, lastError);
+                        }
+                    } catch (err) {
+                        lastError = err;
+                        console.warn(`Failed to fetch ${path}:`, err);
+                    }
+                }
+
+                if (!response || !response.ok) {
+                    throw lastError || new Error('Failed to fetch update-log.py from all attempted paths');
+                }
+
+                const text = await response.text();
+                const versions = parseUpdateLog(text);
+                displayUpdateLog(versions);
+            } catch (error) {
+                console.error('Error loading update log:', error);
+                document.getElementById('update-log-content').innerHTML = `
+                    <div class="error">
+                        Gagal Memuat Update Log
+                        <p>${error.message}</p>
+                        <p>Pastikan file update-log.py tersedia dan dapat diakses.</p>
+                        <p>Tekan F12 untuk melihat detail error di console.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function parseUpdateLog(yamlText) {
+            const lines = yamlText.split('\n');
+            const versions = [];
+            let currentVersion = null;
+            let currentCategory = null;
+
+            for (let i = 0; i < lines.length; i++) {
+                let line = lines[i];
+                const trimmed = line.trim();
+
+                // Skip empty lines
+                if (!trimmed) continue;
+
+                // Check for version header: "New Version [name] [version] [type]"
+                if (trimmed.startsWith('New Version ')) {
+                    // Save previous version if exists
+                    if (currentVersion) {
+                        versions.push(currentVersion);
+                    }
+
+                    // Parse version header
+                    const volumeMatch = trimmed.match(/^New Version\s+(.+?)\s+(\d+\.\d+\.\d+[a-zA-Z]*)(?:\s+(.+))?$/);
+                    if (volumeMatch) {
+                        currentVersion = {
+                            name: volumeMatch[1].trim(),
+                            version: volumeMatch[2].trim(),
+                            type: volumeMatch[3] ? volumeMatch[3].trim() : '',
+                            sections: {}
+                        };
+                    } else {
+                        // Fallback if regex doesn't match
+                        const parts = trimmed.split(' ');
+                        currentVersion = {
+                            name: parts.length > 2 ? parts[2] : 'Unknown',
+                            version: parts.length > 3 ? parts[3] : '0.0.0',
+                            type: parts.length > 4 ? parts.slice(4).join(' ') : '',
+                            sections: {}
+                        };
+                    }
+                    currentCategory = null;
+                    continue;
+                }
+
+                // Check for category lines: [+] text, [!] text, etc.
+                const categoryMatch = trimmed.match(/^\[([+\-=!@~])\]\s*(.*)$/);
+                if (categoryMatch && currentVersion) {
+                    const symbol = categoryMatch[1];
+                    const content = categoryMatch[2].trim();
+
+                    // Map symbol to category name
+                    const symbolMap = {
+                        '+': 'added',
+                        '=': 'changed',
+                        '!': 'fixed',
+                        '-': 'removed',
+                        '?': 'note',
+                        '@': 'optimization',
+                        '~': 'buff'
+                    };
+
+                    const categoryName = symbolMap[symbol];
+                    if (categoryName) {
+                        if (!currentVersion.sections[categoryName]) {
+                            currentVersion.sections[categoryName] = [];
+                        }
+                        if (content) {
+                            currentVersion.sections[categoryName].push(content);
+                        }
+                        currentCategory = categoryName;
+                        continue;
+                    }
+                }
+
+                // Handle indented content (sub-items)
+                if (currentVersion && !trimmed.startsWith('[') && !trimmed.startsWith('New Version')) {
+                    // Check if this is a continuation of the previous line (indented)
+                    if (line.startsWith(' ') || line.startsWith('\t')) {
+                        // Find the last non-empty line that was processed
+                        if (currentCategory && currentVersion.sections[currentCategory]) {
+                            // Add as sub-item to the last category
+                            const indentLevel = line.search(/\S/);
+                            const content = line.trim();
+
+                            // If it looks like a list item (+ or -), format it appropriately
+                            if (content.startsWith('+ ') || content.startsWith('- ')) {
+                                currentVersion.sections[currentCategory].push(content);
+                            } else {
+                                // Regular continuation
+                                currentVersion.sections[currentCategory].push(content);
+                            }
+                        }
+                    }
+                    // Handle direct list items that start with + or -
+                    else if ((trimmed.startsWith('+ ') || trimmed.startsWith('- ')) && currentCategory) {
+                        currentVersion.sections[currentCategory].push(trimmed);
+                    }
+                    // Handle other indented content
+                    else if (currentCategory && line.match(/^\s+/)) {
+                        currentVersion.sections[currentCategory].push(trimmed);
+                    }
+                }
+            }
+
+            // Don't forget the last version
+            if (currentVersion) {
+                versions.push(currentVersion);
+            }
+
+            return versions;
+        }
+
+        function displayUpdateLog(versions) {
+            const contentDiv = document.getElementById('update-log-content');
+
+            if (versions.length === 0) {
+                contentDiv.innerHTML = `
+                    <div class="no-data">
+                        <i class="fas fa-info-circle fa-2x" style="margin-bottom: 1rem; color: var(--gray);"></i>
+                        <p>Belum ada update log</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sort versions by version number (newest first)
+            versions.sort((a, b) => {
+                if (!a.version || !b.version) return 0;
+
+                // Handle version strings like "0.0.3f" or "0.1.5l"
+                const parseVersion = (v) => {
+                    const match = v.match(/^(\d+)\.(\d+)\.(\d+)([a-z]*)$/i);
+                    if (match) {
+                        return {
+                            major: parseInt(match[1]),
+                            minor: parseInt(match[2]),
+                            patch: parseInt(match[3]),
+                            suffix: match[4] || ''
+                        };
+                    }
+                    return { major: 0, minor: 0, patch: 0, suffix: '' };
+                };
+
+                const verA = parseVersion(a.version);
+                const verB = parseVersion(b.version);
+
+                if (verA.major !== verB.major) return verB.major - verA.major;
+                if (verA.minor !== verB.minor) return verB.minor - verA.minor;
+                if (verA.patch !== verB.patch) return verB.patch - verA.patch;
+                return verB.suffix.localeCompare(verA.suffix); // Reverse for suffix (z before a)
+            });
+
+            let html = '';
+
+            versions.forEach((vol, index) => {
+                html += `
+                    <div class="version-card fade-in" style="animation-delay: ${index * 0.08}s">
+                        <div class="version-header">
+                            <h2>
+                                ${vol.name}
+                                <span class="version-number">${vol.version}</span>
+                            </h2>
+                            ${vol.type ? `<span class="version-type ${vol.type.toLowerCase()}">${vol.type}</span>` : ''}
+                        </div>
+                        <div class="version-content">
+                `;
+
+                // Define category configurations
+                const categories = [
+                    { key: 'added', label: 'Tambahan', icon: 'fa-plus-circle' },
+                    { key: 'changed', label: 'Perubahan', icon: 'fa-edit' },
+                    { key: 'fixed', label: 'Perbaikan', icon: 'fa-check-circle' },
+                    { key: 'removed', label: 'Penghapusan', icon: 'fa-trash-can' },
+                    { key: 'note', label: 'Catatan', icon: 'fa-sticky-note' },
+                    { key: 'optimization', label: 'Optimasi', icon: 'fa-tachometer-alt' },
+                    { key: 'buff', label: 'Buff/Nerf', icon: 'fa-chart-line' },
+                    { key: 'info', label: 'Informasi', icon: 'fa-info-circle' },
+                    { key: 'server-update', label: 'Update Server', icon: 'fa-server' },
+                    { key: 'bot-update', label: 'Update Bot', icon: 'fa-robot' }
+                ];
+
+                categories.forEach(cat => {
+                    if (vol.sections[cat.key] && vol.sections[cat.key].length > 0) {
+                        html += `
+                            <div class="category">
+                                <div class="category-title ${cat.key}">
+                                    <i class="fas ${cat.icon}"></i>
+                                    <span>${cat.label}</span>
+                                </div>
+                                <ul class="category-list">
+                        `;
+
+                        vol.sections[cat.key].forEach((item, itemIndex) => {
+                            // Check if it's a sub-item or special formatting
+                            const isSubItem = item.startsWith(' ') || item.startsWith('\t') ||
+                                            item.startsWith('+ ') || item.startsWith('- ') ||
+                                            item.includes('  + ') || item.includes('  - ');
+
+                            if (isSubItem) {
+                                html += `
+                                    <li class="category-item">
+                                        <i class="fas fa-circle"></i>
+                                        <span class="category-item-text">${item.trim()}</span>
+                                    </li>
+                                `;
+                            } else {
+                                html += `
+                                    <li class="category-item">
+                                        <i class="fas ${cat.icon}"></i>
+                                        <span class="category-item-text">${item}</span>
+                                    </li>
+                                `;
+                            }
+                        });
+
+                        html += `
+                                </ul>
+                            </div>
+                        `;
+                    }
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            contentDiv.innerHTML = html;
+
+            // Update timestamp
+            document.getElementById('last-updated').textContent =
+                new Date().toLocaleString('id-ID', {
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+                    hour: '2-digit', minute: '2-digit', second: '2-digit'
+                });
+            }
+
+        // Load content when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            loadInfoContent();
+            loadUpdateLog();
+        });
+
+        // Also refresh every 5 minutes if needed
+        setInterval(loadUpdateLog, 5 * 60 * 1000);
+    </script>
+</body>
+</html>
